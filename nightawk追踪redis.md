@@ -1,7 +1,6 @@
 nightawk追踪redis
 
-nightawk-redis使用[Byte Buddy](http://bytebuddy.net/#/)代理机制拦截jedis的请求，详见JedisInterceptor。类JaRedisFactory代替JedisFactory，
-JaRedisPool代替JedisPool，JaRedisSentinelPool代替JedisSentinelPool实现
+nightawk-redis使用[Byte Buddy](http://bytebuddy.net/#/)生成jedis代理，拦截jedis方法调用，详见JedisInterceptor。使用JaRedisFactory代替JedisFactory生成代理对象，JaRedisPool代替JedisPool，JaRedisSentinelPool代替JedisSentinelPool实现
 
 ```java
 JaRedis.Builder builder = new JaRedis.Builder();
