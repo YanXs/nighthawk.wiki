@@ -5,7 +5,7 @@ Nightawk是一个基于[Zipkin](http://zipkin.io/)实现分布式链路追踪的
 nightawk使用Java reporter [brave](https://github.com/openzipkin/brave)收集链路信息
 
 创建brave:  
-```java
+```xml
 <bean id="brave" class="com.github.nightawk.core.brave.BraveFactoryBean">
     <property name="serviceName" value="dubbo-simpleService1"/>
     <property name="transport" value="http"/>
