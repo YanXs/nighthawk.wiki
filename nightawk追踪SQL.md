@@ -1,7 +1,12 @@
 nightawk追踪SQL
+nightawk-jdbc提供如下几种方式监控数据库:
+    -- nightawk-commons-jdbc   提供对commons-dbcp BasicDataSource的监控  
+    -- nightawk-mybatis 利用mybatis Interceptor机制提供数据库查询监控功能  
+    -- nightawk-mysql   提供mysql数据库查询监控功能，如果程序中使用了mybatis推荐使用nightawk-mybatis(不可重复使用)  
+    -- nightawk-druid   利用[druid](https://github.com/alibaba/druid)数据源Filter机制，实现TracingFilter监控数据库(与nightawk-mybatis不可重复使用)  
+    -- nightawk-tomcat-jdbc  提供对tomcat-jdbc的监控  
 
 * nightawk-mybatis
-
 nightawk-mybatis利用mybatis的Interceptor实现扩展点，详见TracingInterceptor类，目前支持mysql、oracle、DB2 SQL查询和更新时间，
 如果要支持支持其他数据库需要扩展DBUrlParser
 
@@ -17,13 +22,10 @@ nightawk-mybatis利用mybatis的Interceptor实现扩展点，详见TracingInterc
 
 <bean id="brave" .../>
 
-<bean id="statementTracer" class="com.github.nightawk.jdbc.StatementTracer">
-    <property name="clientTracer" value="#{brave.clientTracer()}"/>
+<bean id="clientTracerMBean" class="com.github.nightawk.core.ClientTracerMBean">
+    <constructor-arg value="#{brave.clientTracer()}"/>
 </bean>
-
-<bean id="basicDataSourceInterceptor" class="com.github.nightawk.jdbc.basic.BasicDataSourceTracingInterceptor">
-    <constructor-arg ref="statementTracer"/>
-</bean>
+<bean id="statementTracer" class="com.github.nightawk.jdbc.StatementTracer"/>
 
 <bean id="dataSource_mysql" class="com.github.nightawk.jdbc.mybatis.BasicDataSourceAdapter">
     <constructor-arg ref="dataSource_mysql_origin"/>
