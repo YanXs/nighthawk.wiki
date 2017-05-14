@@ -47,9 +47,11 @@ nightawk-mybatis利用mybatis的Interceptor实现扩展点，详见TracingInterc
 ```xml
 <bean id="brave" .../>
 
-<bean id="statementTracer" class="com.github.nightawk.sphex.StatementTracer">
-    <property name="clientTracer" value="#{brave.clientTracer()}"/>
+<bean id="clientTracerMBean" class="com.github.nightawk.core.ClientTracerMBean">
+    <constructor-arg value="#{brave.clientTracer()}"/>
 </bean>
+
+<bean id="statementTracer" class="com.github.nightawk.jdbc.StatementTracer"/>
     
 <bean id="preparedStatementInterceptor" class="com.github.nightawk.sphex.mysql.PreparedStatementInterceptor">
     <property name="statementTracer" ref="statementTracer"/>
@@ -64,9 +66,10 @@ nightawk-mybatis利用mybatis的Interceptor实现扩展点，详见TracingInterc
 ```xml
 <bean id="brave" .../>
 
-<bean id="statementTracer" class="com.github.nightawk.sphex.StatementTracer">
-    <property name="clientTracer" value="#{brave.clientTracer()}"/>
+<bean id="clientTracerMBean" class="com.github.nightawk.core.ClientTracerMBean">
+    <constructor-arg value="#{brave.clientTracer()}"/>
 </bean>
+<bean id="statementTracer" class="com.github.nightawk.jdbc.StatementTracer"/>
 
 <bean id="dataSource_mysql" class="com.alibaba.druid.pool.DruidDataSource" init-method="init"
           destroy-method="close">
@@ -93,9 +96,10 @@ BasicDataSource本身并没有提供Interceptor或者Filter机制对Statement进
 ```xml
 <bean id="brave" .../>
 
-<bean id="statementTracer" class="com.github.nightawk.jdbc.StatementTracer">
-    <property name="clientTracer" value="#{brave.clientTracer()}"/>
+<bean id="clientTracerMBean" class="com.github.nightawk.core.ClientTracerMBean">
+    <constructor-arg value="#{brave.clientTracer()}"/>
 </bean>
+<bean id="statementTracer" class="com.github.nightawk.jdbc.StatementTracer"/>
 
 <bean id="basicDataSourceInterceptor" class="com.github.nightawk.jdbc.basic.BasicDataSourceTracingInterceptor">
     <constructor-arg ref="statementTracer"/>
@@ -120,9 +124,11 @@ BasicDataSource本身并没有提供Interceptor或者Filter机制对Statement进
 ```xml
 <bean id="brave" .../>
 
-<bean id="statementTracer" class="com.github.nightawk.jdbc.StatementTracer">
-    <property name="clientTracer" value="#{brave.clientTracer()}"/>
+<bean id="clientTracerMBean" class="com.github.nightawk.core.ClientTracerMBean">
+    <constructor-arg value="#{brave.clientTracer()}"/>
 </bean>
+
+<bean id="statementTracer" class="com.github.nightawk.jdbc.StatementTracer"/>
 
 <bean id="tracingMBean" class="com.github.nightawk.jdbc.tomcat.TracingInterceptorMBean">
     <constructor-arg ref="statementTracer"/>
