@@ -1,3 +1,5 @@
-Nightawk是一个基于[Zipkin](http://zipkin.io/)实现分布式链路追踪的库  
-zipkin官网给出的架构如下
-![image](http://zipkin.io/public/img/architecture-1.png)
+Nightawk是一个基于[Zipkin](http://zipkin.io/)实现分布式链路追踪的库，zipkin官网给出的架构如下  
+
+![image](http://opvsp0g0q.bkt.clouddn.com/architecture-1.png)
+
+nightawk使用Java reporter [brave](https://github.com/openzipkin/brave)收集链路信息
