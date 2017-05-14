@@ -1,4 +1,6 @@
-nightawk追踪kafka
+nightawk目前支持消息中间件kafka和rabbitmq的追踪：
+nightawk-kafka:
+由于kafka producer发送的是key, value的byte数组，为了传递trace信息，需要在序列化时在value bytes前面加上tracing bytes。consumer端在拿到value bytes后需要判断是否含有tracing bytes，如果含有trace信息可以继续追踪。为此，使用AbstractTracingSerializer实现producer端的编码，ListenableTracingConsumer消费
 
 Consumer:
 
