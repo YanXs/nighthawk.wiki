@@ -5,11 +5,13 @@ Consumer:
 ```java
 Consumer<String, byte[]> consumer = new KafkaConsumer<>(props);
 ListenableTracingConsumer<String, String> listenableTracingConsumer =
-      new ListenableTracingConsumer<>(consumer, Pattern.compile("test"), new StringDeserializer());
+      new ListenableTracingConsumer<>(consumer, Pattern.compile("test"), 
+      new StringDeserializer());
         
 // create brave
 Brave brave = ...
-listenableTracingConsumer.addListener(new AbstractTracingListener<String, String>(brave) {
+listenableTracingConsumer.addListener(
+        new AbstractTracingListener<String, String>(brave) {
             @Override
             public void onPayload(Payload<String, String> payload) {
                 try {
